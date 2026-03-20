@@ -9,6 +9,8 @@ import {
 } from "./AppContext";
 import jsPDF from "jspdf";
 import Navbar from "./Navbar";
+import { motion } from "framer-motion";
+import { FileText, Download, Eye, FilePieChart } from "lucide-react";
 
 function Pdf() {
   const { invest } = useContext(InvestContext);
@@ -72,64 +74,49 @@ function Pdf() {
   }
 
   return (
-    <div style={{ textAlign: "center", padding: "30px" }}>
+    <div className="flex h-screen bg-background overflow-hidden">
       <Navbar />
 
-      <h1 style={{ marginBottom: "20px" }}>Generate Financial Report</h1>
+      <main className="flex-1 p-8 overflow-y-auto w-full">
+        <div className="max-w-4xl mx-auto flex flex-col gap-8 items-center text-center mt-6">
+          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center">
+             <div className="w-20 h-20 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center mb-4 shadow-sm">
+                <FilePieChart size={40} />
+             </div>
+             <h1 className="text-4xl font-black text-primary mb-2">Generate Financial Report</h1>
+             <p className="text-secondary max-w-lg">Compile all your metrics, sales data, remaining stock, and profits into a comprehensive PDF document.</p>
+          </motion.div>
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          gap: "20px",
-          marginBottom: "30px",
-        }}
-      >
-        <button
-          onClick={() => generatePDF(true)}
-          style={{
-            padding: "10px 20px",
-            backgroundColor: "lightblue",
-            border: "none",
-            borderRadius: "8px",
-            cursor: "pointer",
-          }}
-        >
-          Preview PDF
-        </button>
-        <button
-          onClick={() => generatePDF(false)}
-          style={{
-            padding: "10px 20px",
-            backgroundColor: "lightgreen",
-            border: "none",
-            borderRadius: "8px",
-            cursor: "pointer",
-          }}
-        >
-          Download PDF
-        </button>
-      </div>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex flex-col sm:flex-row gap-4 w-full justify-center">
+            <button
+              onClick={() => generatePDF(true)}
+              className="flex items-center justify-center gap-2 px-8 py-4 bg-white text-primary border border-border rounded-xl font-bold shadow-soft hover:border-gray-300 hover:shadow-md transition-all duration-300 w-full sm:w-auto"
+            >
+              <Eye size={20} />
+              Preview PDF
+            </button>
+            <button
+              onClick={() => generatePDF(false)}
+              className="flex items-center justify-center gap-2 px-8 py-4 bg-primary text-white rounded-xl font-bold shadow-[0_10px_20px_rgba(31,41,55,0.2)] hover:shadow-[0_15px_30px_rgba(31,41,55,0.3)] hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto"
+            >
+              <Download size={20} />
+              Download PDF
+            </button>
+          </motion.div>
 
-      {pdfUrl && (
-        <div
-          style={{
-            border: "2px solid #ccc",
-            borderRadius: "10px",
-            width: "80%",
-            height: "600px",
-            margin: "0 auto",
-          }}
-        >
-          <iframe
-            src={pdfUrl}
-            title="PDF Preview"
-            width="100%"
-            height="100%"
-            style={{ border: "none", borderRadius: "10px" }}
-          ></iframe>
+          {pdfUrl && (
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full h-[600px] soft-card p-2">
+              <div className="w-full h-full rounded-lg overflow-hidden border border-border bg-gray-50">
+                <iframe
+                  src={pdfUrl}
+                  title="PDF Preview"
+                  className="w-full h-full border-none"
+                ></iframe>
+              </div>
+            </motion.div>
+          )}
         </div>
-      )}
+      </main>
     </div>
   );
 }
